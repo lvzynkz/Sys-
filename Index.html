@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termo de Autorização - Dir Capivara</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #e60000;
+            --dark-bg: #08080e;
+            --text-main: #f0f0f5;
+            --text-muted: #b0b0c0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 50% 0%, #1a1020 0%, #000000 80%),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,0,0,0.05) 2px, rgba(255,0,0,0.05) 4px);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(10, 10, 20, 0.85);
+            border: 1px solid rgba(230, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 35px 25px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 0 50px rgba(230, 0, 0, 0.1);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(230, 0, 0, 0.2);
+            padding-bottom: 15px;
+        }
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            font-size: 1.6rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(230, 0, 0, 0.4);
+        }
+        .header span { color: var(--primary-red); }
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* Caixa do Termo */
+        .term-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid var(--primary-red);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            max-height: 320px;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #d0d0d8;
+        }
+        .term-box::-webkit-scrollbar { width: 6px; }
+        .term-box::-webkit-scrollbar-track { background: #111; }
+        .term-box::-webkit-scrollbar-thumb { background: var(--primary-red); border-radius: 4px; }
+
+        .term-box h3 { color: #fff; margin-bottom: 12px; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+        .term-box ul { list-style: none; padding-left: 0; }
+        .term-box ul li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .term-box ul li::before {
+            content: '►';
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-size: 0.8rem;
+        }
+        .term-box strong { color: #ff4d4d; }
+        .term-box .legal-clause {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(230, 0, 0, 0.05);
+            border: 1px dashed rgba(230, 0, 0, 0.3);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Área da Capivara e Autorização */
+        .authorization-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .capivara-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .capivara-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-red);
+            box-shadow: 0 0 15px rgba(230, 0, 0, 0.3);
+        }
+        .capivara-text { font-size: 0.8rem; color: var(--text-muted); max-width: 250px; line-height: 1.4;}
+        .capivara-text strong { color: #fff; }
+
+        /* Botão Autorizar (Pequeno) */
+        .btn-container {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+        .btn-authorize {
+            background: transparent;
+            color: var(--primary-red);
+            border: 1px solid var(--primary-red);
+            padding: 8px 22px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-authorize:hover {
+            background: var(--primary-red);
+            color: #000;
+            box-shadow: 0 0 25px rgba(230, 0, 0, 0.5);
+            transform: scale(1.02);
+        }
+        .btn-authorize:active { transform: scale(0.95); }
+
+        .btn-authorize::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-authorize:hover::before { left: 100%; }
+
+        @media (max-width: 600px) {
+            .authorization-area { flex-direction: column; align-items: flex-start; }
+            .btn-container { justify-content: flex-end; width: 100%; margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Termo de <span>Autorização</span></h1>
+            <p>Sistema de Validação e Compartilhamento de Dados</p>
+        </div>
+
+        <div class="term-box">
+            <h3>📜 Cláusula de Autorização e Compartilhamento</h3>
+            <p>Ao clicar em <strong>"Autorizar"</strong>, o usuário declara ciência e concordância com os seguintes termos:</p>
+            <br>
+            <ul>
+                <li><strong>Compartilhamento de Dados:</strong> O usuário autoriza expressamente o <strong>"Dir Capivara"</strong> a acessar, armazenar e compartilhar as informações fornecidas neste ato, para fins de manutenção do sistema, validação de acesso e integração com servidores internos.</li>
+                <li><strong>Isenção de Responsabilidade:</strong> O <strong>"Dir Capivara"</strong> e seus administradores <strong>não se responsabilizam</strong> por quaisquer danos, perdas ou prejuízos decorrentes do uso de produtos ou serviços oferecidos de forma gratuita.</li>
+                <li><strong>Validade Legal:</strong> O presente termo tem validade jurídica a partir do momento da confirmação digital.</li>
+            </ul>
+
+            <div class="legal-clause">
+                <strong>⚖️ Disposições Legais (LGPD e Direito Digital):</strong><br>
+                <em>"Fica resguardado ao titular dos dados o direito de revogar esta autorização a qualquer momento, mediante solicitação formal. O tratamento dos dados será realizado em conformidade com a Lei Geral de Proteção de Dados (LGPD)."</em>
+            </div>
+        </div>
+
+        <div class="authorization-area">
+            <div class="capivara-container">
+                <!-- ATUALIZADO: Agora o sistema vai buscar a imagem "capivara.jpg" na mesma pasta do site -->
+                <img src="capivara.jpg" alt="Dir Capivara" class="capivara-img">
+                <div class="capivara-text">
+                    Você está autorizando o <strong>Dir Capivara</strong><br>
+                    a ter acesso às suas informações.
+                </div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-authorize" onclick="authorizeSystem()">Autorizar</button>
+        </div>
+    </div>
+
+    <script>
+        function authorizeSystem() {
+            const btn = document.querySelector('.btn-authorize');
+            const originalText = btn.innerHTML;
+            
+            btn.style.borderColor = "#00ff00";
+            btn.style.color = "#00ff00";
+            btn.innerHTML = "✓ AUTORIZADO";
+            
+            setTimeout(() => {
+                alert("✅ AUTORIZAÇÃO CONFIRMADA!\n\nSuas informações foram compartilhadas com o Dir Capivara.\n\nLembre-se: Não nos responsabilizamos por produtos grátis.");
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.borderColor = "#e60000";
+                    btn.style.color = "#e60000";
+                }, 4000);
+                
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
